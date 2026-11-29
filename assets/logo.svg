@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="OBS">
+  <rect width="64" height="64" fill="#12233d"/>
+  <text x="32" y="38" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="23" fill="#fff" letter-spacing="0.5">OBS</text>
+  <rect x="14" y="46" width="36" height="1.8" fill="#fff"/>
+</svg>
