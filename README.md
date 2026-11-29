@@ -1,8 +1,8 @@
 # OBS – Oplysninger til Borgere om Samfundet
 
-Demo af en dansk platform for verificerede afsendere. Første version spejler offentlige myndigheder: beredskab, forsvar og politi.
+Demo af en dansk platform for verificerede afsendere. Første version spejler offentlige myndigheder: stat, beredskab, forsvar, politi og kommuner.
 
-Et lille Python-script, der hvert 15. minut henter RSS-feeds fra danske myndigheder (beredskab, forsvar og politi)
+Et lille Python-script, der hvert 15. minut henter RSS-feeds fra danske myndigheder (stat, beredskab, forsvar, politi og kommuner)
 og poster nye elementer til en hostet Mastodon-server (Masto.host, `https://obs.masto.host`). Resultatet er ét samlet
 feed. Der kører ingen server hos os selv – alt kører i GitHub Actions.
 
@@ -22,17 +22,19 @@ feed. Der kører ingen server hos os selv – alt kører i GitHub Actions.
 
 ## Kilder (november 2026)
 
-Kun offentlige myndigheder: beredskab, forsvar og politi.
+Kun offentlige myndigheder: stat, beredskab, forsvar, politi og kommuner.
 
 | Kilde | Feed |
 |---|---|
+| Udenrigsministeriet | `https://via.ritzau.dk/rss/releases/latest?publisherId=2012662` |
 | Styrelsen for Samfundssikkerhed | `https://samsik.dk/feed/` |
 | Forsvarsministeriet | `https://www.fmn.dk/da/servicemappe/rss-feed/` |
 | Hjemmeværnet | `https://via.ritzau.dk/rss/releases/latest?publisherId=13561617` |
 | Rigspolitiet | `https://via.ritzau.dk/rss/short-messages/latest?publisherId=90752` |
 | Københavns Politi | `https://via.ritzau.dk/rss/short-messages/latest?publisherId=90685` |
+| Rudersdal Kommune | `https://via.ritzau.dk/rss/releases/latest?publisherId=13561555` |
 
-**Sprunget over:** Forsvaret (forsvaret.dk) og Beredskabsstyrelsen (brs.dk) har intet RSS/Atom-feed – kun X, Facebook og LinkedIn.
+**Sprunget over:** Forsvaret, Beredskabsstyrelsen, Statsministeriet og Lyngby-Taarbæk Kommune har intet RSS/Atom-feed (hverken på egen side eller via Ritzau).
 X kræver et betalt API og er uden for scope.
 
 ## Sådan virker det
@@ -73,6 +75,8 @@ Under *Settings → Secrets and variables → Actions*:
 | Variable | `MASTODON_BASE_URL` | Serverens adresse, fx `https://obs.masto.host` (uden `/` til sidst) | Ja |
 | Secret | `MASTODON_TOKEN_DEFAULT` | Token til standardkontoen | Ja |
 | Secret | `MASTODON_TOKEN_SAMSIK` | Token til SAMSIK-spejlkontoen | Nej |
+| Secret | `MASTODON_TOKEN_UM` | Token til UM-spejlkontoen | Nej |
+| Secret | `MASTODON_TOKEN_RUDERSDAL` | Token til Rudersdal-spejlkontoen | Nej |
 | Secret | `MASTODON_TOKEN_FMN` | Token til FMN-spejlkontoen | Nej |
 | Secret | `MASTODON_TOKEN_HJV` | Token til Hjemmeværnet-spejlkontoen | Nej |
 | Secret | `MASTODON_TOKEN_RIGSPOLITI` | Token til Rigspolitiet-spejlkontoen | Nej |
@@ -100,7 +104,7 @@ Tokens oprettes på serveren under *Præferencer → Udvikling → Ny applikatio
    Kør derefter `setup_accounts.py`, så kontoen bliver mærket.
 4. Kør `mirror.py --dry-run`, commit og push. Første kørsel markerer kun eksisterende elementer som set.
 
-Tip: alle politikredse udgiver via Ritzau. Find `publisherId` på
+Tip: alle politikredse og mange ministerier og kommuner udgiver via Ritzau (via.ritzau.dk/nyhedsrum/<id>/…). Find `publisherId` på
 <https://politi.dk/faa-politi-update-som-mobilapp-og-rss-feed>.
 
 ## Drift

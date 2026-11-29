@@ -1,4 +1,4 @@
-# Kilder der spejles til feedet. Kun offentlige myndigheder: beredskab, forsvar og politi.
+# Kilder der spejles til feedet. Kun offentlige myndigheder: stat, beredskab, forsvar, politi og kommuner.
 #
 # Felter pr. kilde:
 #   name                (påkrævet) Kildens navn. Bruges som "[Navn]"-præfiks på standardkontoen
@@ -15,6 +15,13 @@ default_token_env: MASTODON_TOKEN_DEFAULT
 default_display_name: Myndigheder (uoff. spejl)
 
 sources:
+  # --- Stat ---
+  - name: Udenrigsministeriet
+    display_name: UM (uofficielt spejl)
+    rss_url: https://via.ritzau.dk/rss/releases/latest?publisherId=2012662
+    domain: um.dk
+    mastodon_token_env: MASTODON_TOKEN_UM
+
   # --- Beredskab ---
   - name: Styrelsen for Samfundssikkerhed
     display_name: SAMSIK (uofficielt spejl)
@@ -48,6 +55,14 @@ sources:
     domain: politi.dk
     mastodon_token_env: MASTODON_TOKEN_KBHPOLITI
 
-  # Sprunget over (nov. 2026) - intet RSS/Atom-feed, kun X/Facebook/LinkedIn:
-  #   Forsvaret (forsvaret.dk), Beredskabsstyrelsen (brs.dk)
+  # --- Kommuner ---
+  - name: Rudersdal Kommune
+    display_name: Rudersdal (uofficielt spejl)
+    rss_url: https://via.ritzau.dk/rss/releases/latest?publisherId=13561555
+    domain: rudersdal.dk
+    mastodon_token_env: MASTODON_TOKEN_RUDERSDAL
+
+  # Sprunget over (nov. 2026) - intet RSS/Atom-feed, hverken på egen side eller via Ritzau:
+  #   Forsvaret (forsvaret.dk), Beredskabsstyrelsen (brs.dk),
+  #   Statsministeriet (stm.dk), Lyngby-Taarbæk Kommune (ltk.dk)
   # Fjernet efter ønske: DR Nyheder, TV 2 (medier, ikke myndigheder)
