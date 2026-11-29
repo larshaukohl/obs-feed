@@ -43,11 +43,13 @@ jobs:
           # Valgfrie tokens til kilder med egen konto. Mangler et secret, bliver
           # variablen tom, og kilden postes fra standardkontoen med [Navn]-præfiks.
           # Tilføjer du en kilde med egen konto, så tilføj en linje her.
+          MASTODON_TOKEN_UM: ${{ secrets.MASTODON_TOKEN_UM }}
           MASTODON_TOKEN_SAMSIK: ${{ secrets.MASTODON_TOKEN_SAMSIK }}
           MASTODON_TOKEN_FMN: ${{ secrets.MASTODON_TOKEN_FMN }}
           MASTODON_TOKEN_HJV: ${{ secrets.MASTODON_TOKEN_HJV }}
           MASTODON_TOKEN_RIGSPOLITI: ${{ secrets.MASTODON_TOKEN_RIGSPOLITI }}
           MASTODON_TOKEN_KBHPOLITI: ${{ secrets.MASTODON_TOKEN_KBHPOLITI }}
+          MASTODON_TOKEN_RUDERSDAL: ${{ secrets.MASTODON_TOKEN_RUDERSDAL }}
         run: python mirror.py ${{ inputs.dry_run && '--dry-run' || '' }}
 
       - name: Opdatér kontoenes profil
@@ -58,11 +60,13 @@ jobs:
           # Valgfrie tokens til kilder med egen konto. Mangler et secret, bliver
           # variablen tom, og kilden postes fra standardkontoen med [Navn]-præfiks.
           # Tilføjer du en kilde med egen konto, så tilføj en linje her.
+          MASTODON_TOKEN_UM: ${{ secrets.MASTODON_TOKEN_UM }}
           MASTODON_TOKEN_SAMSIK: ${{ secrets.MASTODON_TOKEN_SAMSIK }}
           MASTODON_TOKEN_FMN: ${{ secrets.MASTODON_TOKEN_FMN }}
           MASTODON_TOKEN_HJV: ${{ secrets.MASTODON_TOKEN_HJV }}
           MASTODON_TOKEN_RIGSPOLITI: ${{ secrets.MASTODON_TOKEN_RIGSPOLITI }}
           MASTODON_TOKEN_KBHPOLITI: ${{ secrets.MASTODON_TOKEN_KBHPOLITI }}
+          MASTODON_TOKEN_RUDERSDAL: ${{ secrets.MASTODON_TOKEN_RUDERSDAL }}
         run: python setup_accounts.py ${{ inputs.dry_run && '--dry-run' || '' }}
 
       - name: Commit state.json
