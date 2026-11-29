@@ -1,0 +1,42 @@
+# Kilder der spejles til feedet.
+#
+# Felter pr. kilde:
+#   name                (påkrævet) Kildens navn. Bruges som "[Navn]"-præfiks på standardkontoen
+#                       og som nøgle i state.json - omdøb ikke uden at flytte nøglen i state.json.
+#   rss_url             (påkrævet) RSS- eller Atom-feed.
+#   domain              (påkrævet) Kildens officielle domæne. Vises i profilfeltet "Source".
+#   display_name        (valgfri)  Visningsnavn på kildens egen spejlkonto (max 30 tegn).
+#                       Skal tydeligt vise at det er et spejl, fx "DR Nyheder (spejl)".
+#   mastodon_token_env  (valgfri)  Navnet på den miljøvariabel der indeholder kontoens token.
+#                       Er variablen sat, postes fra kildens egen konto uden præfiks.
+#                       Er den ikke sat (eller tom), postes fra standardkontoen med præfiks.
+
+default_token_env: MASTODON_TOKEN_DEFAULT
+default_display_name: Danske kilder (uoff. spejl)
+
+sources:
+  - name: Styrelsen for Samfundssikkerhed
+    display_name: SAMSIK (uofficielt spejl)
+    rss_url: https://samsik.dk/feed/
+    domain: samsik.dk
+    mastodon_token_env: MASTODON_TOKEN_SAMSIK
+
+  - name: DR Nyheder
+    display_name: DR Nyheder (uofficielt spejl)
+    rss_url: https://www.dr.dk/nyheder/service/feeds/senestenyt
+    domain: dr.dk
+    mastodon_token_env: MASTODON_TOKEN_DR
+
+  - name: TV 2
+    display_name: TV 2 (uofficielt spejl)
+    rss_url: https://feeds.services.tv2.dk/api/feeds/nyheder/rss
+    domain: tv2.dk
+    mastodon_token_env: MASTODON_TOKEN_TV2
+
+  - name: Københavns Politi
+    display_name: Kbh. Politi (uofficielt spejl)
+    rss_url: https://via.ritzau.dk/rss/short-messages/latest?publisherId=90685
+    domain: politi.dk
+    mastodon_token_env: MASTODON_TOKEN_KBHPOLITI
+
+  # Beredskabsstyrelsen (brs.dk) er sprunget over: intet RSS/Atom-feed fundet (nov. 2026).

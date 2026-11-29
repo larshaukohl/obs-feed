@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBS – demo</title>
+<meta name="description" content="OBS – Oplysninger til Borgere om Samfundet. Ét feed med vigtig information direkte fra verificerede danske afsendere.">
+<style>
+  :root {
+    --bg: #f7f6f2; --fg: #1c1c1a; --muted: #5f5e58; --accent: #b3261e; --card: #ffffff; --line: #e3e1d9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151514; --fg: #ecebe6; --muted: #a5a39b; --accent: #ff6b5f; --card: #1f1f1d; --line: #33332f; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 72px 20px 48px; }
+  .tag { display: inline-block; font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
+         color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 2px 10px; }
+  h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.1; margin: 20px 0 16px; letter-spacing: -.02em; }
+  .lead { font-size: 20px; color: var(--muted); margin: 0 0 32px; }
+  .cta { display: inline-block; background: var(--fg); color: var(--bg); text-decoration: none;
+         padding: 14px 24px; border-radius: 10px; font-weight: 600; }
+  .cta:hover { opacity: .88; }
+  section { margin-top: 56px; display: grid; gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+  .card h2 { font-size: 17px; margin: 0 0 4px; }
+  .card p { margin: 0; color: var(--muted); }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">Demo</span>
+  <h1>OBS – Oplysninger til Borgere om Samfundet</h1>
+  <p class="lead">
+    I generationer har danskerne vidst, at når der stod OBS, var det vigtigt – og at afsenderen
+    var til at stole på. I dag er vigtig information fra myndigheder, medier og organisationer
+    spredt over hjemmesider, apps og udenlandske sociale medier. OBS samler den igen i ét åbent,
+    dansk feed, hvor du altid kan se, hvem der står bag.
+  </p>
+  <a class="cta" href="https://obs.masto.host/public/local">Se feedet</a>
+
+  <section>
+    <div class="card">
+      <h2>Verificerede afsendere</h2>
+      <p>Hver afsender har sin egen konto, og det fremgår tydeligt, hvem der står bag et opslag.</p>
+    </div>
+    <div class="card">
+      <h2>Dansk og uafhængigt</h2>
+      <p>Drevet i Danmark på åben teknologi – uden algoritmer, der bestemmer, hvad du ser.</p>
+    </div>
+    <div class="card">
+      <h2>Kort og med link til kilden</h2>
+      <p>Overskrift, kort resumé og link. Den fulde tekst læser du hos afsenderen selv.</p>
+    </div>
+  </section>
+
+  <footer>
+    Dette er en uofficiel demonstration. Indholdet spejles automatisk fra offentlige RSS-feeds,
+    og kontoene er ikke tilknyttet eller godkendt af de pågældende afsendere.
+  </footer>
+</main>
+</body>
+</html>
