@@ -1,4 +1,4 @@
-# Kilder der spejles til feedet.
+# Kilder der spejles til feedet. Kun offentlige myndigheder: beredskab, forsvar og politi.
 #
 # Felter pr. kilde:
 #   name                (påkrævet) Kildens navn. Bruges som "[Navn]"-præfiks på standardkontoen
@@ -6,32 +6,41 @@
 #   rss_url             (påkrævet) RSS- eller Atom-feed.
 #   domain              (påkrævet) Kildens officielle domæne. Vises i profilfeltet "Source".
 #   display_name        (valgfri)  Visningsnavn på kildens egen spejlkonto (max 30 tegn).
-#                       Skal tydeligt vise at det er et spejl, fx "DR Nyheder (spejl)".
+#                       Skal tydeligt vise at det er et spejl, fx "Rigspolitiet (spejl)".
 #   mastodon_token_env  (valgfri)  Navnet på den miljøvariabel der indeholder kontoens token.
 #                       Er variablen sat, postes fra kildens egen konto uden præfiks.
 #                       Er den ikke sat (eller tom), postes fra standardkontoen med præfiks.
 
 default_token_env: MASTODON_TOKEN_DEFAULT
-default_display_name: Danske kilder (uoff. spejl)
+default_display_name: Myndigheder (uoff. spejl)
 
 sources:
+  # --- Beredskab ---
   - name: Styrelsen for Samfundssikkerhed
     display_name: SAMSIK (uofficielt spejl)
     rss_url: https://samsik.dk/feed/
     domain: samsik.dk
     mastodon_token_env: MASTODON_TOKEN_SAMSIK
 
-  - name: DR Nyheder
-    display_name: DR Nyheder (uofficielt spejl)
-    rss_url: https://www.dr.dk/nyheder/service/feeds/senestenyt
-    domain: dr.dk
-    mastodon_token_env: MASTODON_TOKEN_DR
+  # --- Forsvar ---
+  - name: Forsvarsministeriet
+    display_name: FMN (uofficielt spejl)
+    rss_url: https://www.fmn.dk/da/servicemappe/rss-feed/
+    domain: fmn.dk
+    mastodon_token_env: MASTODON_TOKEN_FMN
 
-  - name: TV 2
-    display_name: TV 2 (uofficielt spejl)
-    rss_url: https://feeds.services.tv2.dk/api/feeds/nyheder/rss
-    domain: tv2.dk
-    mastodon_token_env: MASTODON_TOKEN_TV2
+  - name: Hjemmeværnet
+    display_name: Hjemmeværnet (uoff. spejl)
+    rss_url: https://via.ritzau.dk/rss/releases/latest?publisherId=13561617
+    domain: hjemmevaernet.dk
+    mastodon_token_env: MASTODON_TOKEN_HJV
+
+  # --- Politi ---
+  - name: Rigspolitiet
+    display_name: Rigspolitiet (uoff. spejl)
+    rss_url: https://via.ritzau.dk/rss/short-messages/latest?publisherId=90752
+    domain: politi.dk
+    mastodon_token_env: MASTODON_TOKEN_RIGSPOLITI
 
   - name: Københavns Politi
     display_name: Kbh. Politi (uofficielt spejl)
@@ -39,4 +48,6 @@ sources:
     domain: politi.dk
     mastodon_token_env: MASTODON_TOKEN_KBHPOLITI
 
-  # Beredskabsstyrelsen (brs.dk) er sprunget over: intet RSS/Atom-feed fundet (nov. 2026).
+  # Sprunget over (nov. 2026) - intet RSS/Atom-feed, kun X/Facebook/LinkedIn:
+  #   Forsvaret (forsvaret.dk), Beredskabsstyrelsen (brs.dk)
+  # Fjernet efter ønske: DR Nyheder, TV 2 (medier, ikke myndigheder)

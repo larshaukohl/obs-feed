@@ -1,8 +1,8 @@
 # OBS – Oplysninger til Borgere om Samfundet
 
-Demo af en dansk platform for verificerede afsendere (myndigheder, medier, organisationer).
+Demo af en dansk platform for verificerede afsendere. Første version spejler offentlige myndigheder: beredskab, forsvar og politi.
 
-Et lille Python-script, der hvert 15. minut henter RSS-feeds fra danske myndigheder og medier
+Et lille Python-script, der hvert 15. minut henter RSS-feeds fra danske myndigheder (beredskab, forsvar og politi)
 og poster nye elementer til en hostet Mastodon-server (Masto.host, `https://obs.masto.host`). Resultatet er ét samlet
 feed. Der kører ingen server hos os selv – alt kører i GitHub Actions.
 
@@ -22,14 +22,18 @@ feed. Der kører ingen server hos os selv – alt kører i GitHub Actions.
 
 ## Kilder (november 2026)
 
+Kun offentlige myndigheder: beredskab, forsvar og politi.
+
 | Kilde | Feed |
 |---|---|
 | Styrelsen for Samfundssikkerhed | `https://samsik.dk/feed/` |
-| DR Nyheder | `https://www.dr.dk/nyheder/service/feeds/senestenyt` |
-| TV 2 | `https://feeds.services.tv2.dk/api/feeds/nyheder/rss` |
+| Forsvarsministeriet | `https://www.fmn.dk/da/servicemappe/rss-feed/` |
+| Hjemmeværnet | `https://via.ritzau.dk/rss/releases/latest?publisherId=13561617` |
+| Rigspolitiet | `https://via.ritzau.dk/rss/short-messages/latest?publisherId=90752` |
 | Københavns Politi | `https://via.ritzau.dk/rss/short-messages/latest?publisherId=90685` |
 
-**Sprunget over:** Beredskabsstyrelsen (brs.dk) har intet RSS/Atom-feed – kun X, Facebook og LinkedIn.
+**Sprunget over:** Forsvaret (forsvaret.dk) og Beredskabsstyrelsen (brs.dk) har intet RSS/Atom-feed – kun X, Facebook og LinkedIn.
+X kræver et betalt API og er uden for scope.
 
 ## Sådan virker det
 
@@ -69,8 +73,9 @@ Under *Settings → Secrets and variables → Actions*:
 | Variable | `MASTODON_BASE_URL` | Serverens adresse, fx `https://obs.masto.host` (uden `/` til sidst) | Ja |
 | Secret | `MASTODON_TOKEN_DEFAULT` | Token til standardkontoen | Ja |
 | Secret | `MASTODON_TOKEN_SAMSIK` | Token til SAMSIK-spejlkontoen | Nej |
-| Secret | `MASTODON_TOKEN_DR` | Token til DR-spejlkontoen | Nej |
-| Secret | `MASTODON_TOKEN_TV2` | Token til TV 2-spejlkontoen | Nej |
+| Secret | `MASTODON_TOKEN_FMN` | Token til FMN-spejlkontoen | Nej |
+| Secret | `MASTODON_TOKEN_HJV` | Token til Hjemmeværnet-spejlkontoen | Nej |
+| Secret | `MASTODON_TOKEN_RIGSPOLITI` | Token til Rigspolitiet-spejlkontoen | Nej |
 | Secret | `MASTODON_TOKEN_KBHPOLITI` | Token til Kbh. Politi-spejlkontoen | Nej |
 
 Mangler et af de valgfrie tokens, postes den kilde bare fra standardkontoen med præfiks.
@@ -83,15 +88,15 @@ Tokens oprettes på serveren under *Præferencer → Udvikling → Ny applikatio
 1. Find kildens RSS-feed og test det: `.venv/bin/python -c "import feedparser; print(len(feedparser.parse('URL').entries))"` skal give mere end 0.
 2. Tilføj den i `feeds.yaml`:
    ```yaml
-     - name: Rigspolitiet
-       display_name: Rigspolitiet (uofficielt spejl)
-       rss_url: https://via.ritzau.dk/rss/short-messages/latest?publisherId=90752
+     - name: Fyns Politi
+       display_name: Fyns Politi (uoff. spejl)
+       rss_url: https://via.ritzau.dk/rss/short-messages/latest?publisherId=90797
        domain: politi.dk
-       mastodon_token_env: MASTODON_TOKEN_RIGSPOLITI   # valgfri
+       mastodon_token_env: MASTODON_TOKEN_FYNSPOLITI   # valgfri
    ```
 3. Kun hvis kilden skal have sin egen konto: opret kontoen og et token (se `MANUELT.md`), gem tokenet
    som secret, og tilføj en linje i `env:`-blokken i `.github/workflows/mirror.yml`:
-   `MASTODON_TOKEN_RIGSPOLITI: ${{ secrets.MASTODON_TOKEN_RIGSPOLITI }}`.
+   `MASTODON_TOKEN_FYNSPOLITI: ${{ secrets.MASTODON_TOKEN_FYNSPOLITI }}`.
    Kør derefter `setup_accounts.py`, så kontoen bliver mærket.
 4. Kør `mirror.py --dry-run`, commit og push. Første kørsel markerer kun eksisterende elementer som set.
 
@@ -101,5 +106,6 @@ Tip: alle politikredse udgiver via Ritzau. Find `publisherId` på
 ## Drift
 
 - Kør manuelt: *Actions → mirror → Run workflow* (med valgfri dry-run).
+- Opdatér kontoenes bio/felter efter ændringer i `feeds.yaml`: *Run workflow* med fluebenet "Opdatér kontoenes profil". Bruger de samme secrets, så du skal ikke køre noget lokalt.
 - GitHub forsinker ofte planlagte kørsler med 5–15 minutter. Det er normalt.
 - GitHub slår planlagte workflows fra i offentlige repos efter 60 dages inaktivitet i repoet. Hold øje med Actions-fanen.

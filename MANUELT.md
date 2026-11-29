@@ -12,7 +12,7 @@
 
 ## 3. Kontoer
 - [ ] Opret standardkontoen, fx `@kilder_spejl`.
-- [ ] (Valgfrit) Opret én konto pr. kilde. Brugernavne skal tydeligt være spejle, fx `@dr_spejl`, `@tv2_spejl`, `@samsik_spejl`, `@kbhpoliti_spejl` – **aldrig** bare `@dr` eller `@politiet`.
+- [ ] (Valgfrit) Opret én konto pr. kilde. Brugernavne skal tydeligt være spejle, fx `@samsik_spejl`, `@rigspoliti_spejl` – **aldrig** bare `@samsik` eller `@politiet`.
 - [ ] Brug **ikke** kildernes logoer som avatar eller banner. Brug en neutral avatar (fx initialer på grå baggrund).
 
 ## 4. Tokens
@@ -28,7 +28,7 @@ For hver konto: log ind som kontoen → *Præferencer → Udvikling → Ny appli
 - [ ] *Settings → Secrets and variables → Actions*:
   - Variable `MASTODON_BASE_URL` = `https://obs.masto.host`
   - Secret `MASTODON_TOKEN_DEFAULT`
-  - Valgfrit: `MASTODON_TOKEN_SAMSIK`, `MASTODON_TOKEN_DR`, `MASTODON_TOKEN_TV2`, `MASTODON_TOKEN_KBHPOLITI`
+  - Valgfrit: `MASTODON_TOKEN_SAMSIK`, `MASTODON_TOKEN_FMN`, `MASTODON_TOKEN_HJV`, `MASTODON_TOKEN_RIGSPOLITI`, `MASTODON_TOKEN_KBHPOLITI`
 - [ ] *Settings → Actions → General → Workflow permissions*: vælg **Read and write permissions** (så workflowet kan committe `state.json`).
 
 ## 6. Mærk kontoene
@@ -48,6 +48,3 @@ Tjek bagefter i browseren, at hver konto har bio "Unofficial demo. Automatic mir
 ## 8. Landingsside
 - [x] Linket i `index.html` peger på `https://obs.masto.host/public/local`.
 - [ ] Slå GitHub Pages til (*Settings → Pages → Deploy from branch → main / root*), eller læg filen et andet sted.
-
-## 9. Overvej (ikke teknisk)
-- [ ] DR og TV 2's vilkår for brug af RSS – typisk tilladt til personligt brug; en offentlig spejling bør du have deres ok til, før demoen vises bredt.
