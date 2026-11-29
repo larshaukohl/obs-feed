@@ -9,6 +9,10 @@ on:
         description: "Dry-run (print i stedet for at poste)"
         type: boolean
         default: false
+      setup_accounts:
+        description: "Opdatér kontoenes profil (bio, bot-flag, Source) i stedet for at spejle"
+        type: boolean
+        default: false
 
 permissions:
   contents: write             # for at kunne committe state.json tilbage
@@ -32,6 +36,7 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Spejl feeds
+        if: ${{ !inputs.setup_accounts }}
         env:
           MASTODON_BASE_URL: ${{ vars.MASTODON_BASE_URL }}
           MASTODON_TOKEN_DEFAULT: ${{ secrets.MASTODON_TOKEN_DEFAULT }}
@@ -39,10 +44,26 @@ jobs:
           # variablen tom, og kilden postes fra standardkontoen med [Navn]-præfiks.
           # Tilføjer du en kilde med egen konto, så tilføj en linje her.
           MASTODON_TOKEN_SAMSIK: ${{ secrets.MASTODON_TOKEN_SAMSIK }}
-          MASTODON_TOKEN_DR: ${{ secrets.MASTODON_TOKEN_DR }}
-          MASTODON_TOKEN_TV2: ${{ secrets.MASTODON_TOKEN_TV2 }}
+          MASTODON_TOKEN_FMN: ${{ secrets.MASTODON_TOKEN_FMN }}
+          MASTODON_TOKEN_HJV: ${{ secrets.MASTODON_TOKEN_HJV }}
+          MASTODON_TOKEN_RIGSPOLITI: ${{ secrets.MASTODON_TOKEN_RIGSPOLITI }}
           MASTODON_TOKEN_KBHPOLITI: ${{ secrets.MASTODON_TOKEN_KBHPOLITI }}
         run: python mirror.py ${{ inputs.dry_run && '--dry-run' || '' }}
+
+      - name: Opdatér kontoenes profil
+        if: ${{ inputs.setup_accounts }}
+        env:
+          MASTODON_BASE_URL: ${{ vars.MASTODON_BASE_URL }}
+          MASTODON_TOKEN_DEFAULT: ${{ secrets.MASTODON_TOKEN_DEFAULT }}
+          # Valgfrie tokens til kilder med egen konto. Mangler et secret, bliver
+          # variablen tom, og kilden postes fra standardkontoen med [Navn]-præfiks.
+          # Tilføjer du en kilde med egen konto, så tilføj en linje her.
+          MASTODON_TOKEN_SAMSIK: ${{ secrets.MASTODON_TOKEN_SAMSIK }}
+          MASTODON_TOKEN_FMN: ${{ secrets.MASTODON_TOKEN_FMN }}
+          MASTODON_TOKEN_HJV: ${{ secrets.MASTODON_TOKEN_HJV }}
+          MASTODON_TOKEN_RIGSPOLITI: ${{ secrets.MASTODON_TOKEN_RIGSPOLITI }}
+          MASTODON_TOKEN_KBHPOLITI: ${{ secrets.MASTODON_TOKEN_KBHPOLITI }}
+        run: python setup_accounts.py ${{ inputs.dry_run && '--dry-run' || '' }}
 
       - name: Commit state.json
         if: always()
