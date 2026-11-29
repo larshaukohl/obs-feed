@@ -3,66 +3,147 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OBS – demo</title>
-<meta name="description" content="OBS – Oplysninger til Borgere om Samfundet. Ét feed med vigtig information direkte fra verificerede danske afsendere.">
+<title>OBS – Oplysninger til Borgere om Samfundet (demo)</title>
+<meta name="description" content="OBS samler vigtig information fra danske myndigheder i ét åbent feed. Uofficiel demo.">
+<meta property="og:title" content="OBS – Oplysninger til Borgere om Samfundet">
+<meta property="og:description" content="Ét åbent feed med vigtig information direkte fra beredskab, forsvar og politi. Uofficiel demo.">
+<meta property="og:image" content="assets/thumbnail.png">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f7f6f2; --fg: #1c1c1a; --muted: #5f5e58; --accent: #b3261e; --card: #ffffff; --line: #e3e1d9;
+    --navy: #12233d; --navy-2: #1d3557; --ink: #1b1b1b; --muted: #545454; --line: #d8d6cf;
+    --paper: #ffffff; --tint: #f4f3ef; --focus: #ffbf47; --link: #1d3557;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #151514; --fg: #ecebe6; --muted: #a5a39b; --accent: #ff6b5f; --card: #1f1f1d; --line: #33332f; }
+    :root:not([data-theme="light"]) {
+      --navy: #0d1a2e; --navy-2: #9fb6d6; --ink: #ecebe6; --muted: #b3b1aa; --line: #34363b;
+      --paper: #121418; --tint: #1a1d22; --link: #a9c1e4;
+    }
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  main { max-width: 680px; margin: 0 auto; padding: 72px 20px 48px; }
-  .tag { display: inline-block; font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
-         color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 2px 10px; }
-  h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.1; margin: 20px 0 16px; letter-spacing: -.02em; }
-  .lead { font-size: 20px; color: var(--muted); margin: 0 0 32px; }
-  .cta { display: inline-block; background: var(--fg); color: var(--bg); text-decoration: none;
-         padding: 14px 24px; border-radius: 10px; font-weight: 600; }
-  .cta:hover { opacity: .88; }
-  section { margin-top: 56px; display: grid; gap: 16px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
-  .card h2 { font-size: 17px; margin: 0 0 4px; }
-  .card p { margin: 0; color: var(--muted); }
-  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 18px/1.6 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:focus-visible, .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+  /* Ærlighedsbjælke: det modsatte af myndigheders "officiel hjemmeside"-bjælke */
+  .notice { background: var(--tint); border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .notice .wrap { padding-top: 8px; padding-bottom: 8px; }
+  .notice strong { color: var(--ink); }
+
+  header { background: var(--navy); color: #fff; }
+  header .wrap { display: flex; align-items: center; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
+  .mark { width: 48px; height: 48px; flex: 0 0 48px; display: block; }
+  .brand { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+  .brand b { font-size: 20px; letter-spacing: .02em; }
+  .brand span { font-size: 14px; opacity: .85; }
+  .demo { margin-left: auto; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+          border: 1px solid rgba(255,255,255,.6); padding: 3px 10px; }
+
+  .hero { border-bottom: 1px solid var(--line); }
+  .hero .wrap { padding-top: 56px; padding-bottom: 56px; }
+  h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.15; margin: 0 0 20px; max-width: 18ch; font-weight: 700; }
+  .lead { font-size: 20px; color: var(--muted); max-width: 62ch; margin: 0 0 32px; }
+  .btn { display: inline-block; background: var(--navy); color: #fff; text-decoration: none; font-weight: 600;
+         padding: 14px 22px; border-bottom: 3px solid #050d18; }
+  .btn:hover { background: var(--navy-2); color: #fff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn { background: #2b4a75; } }
+
+  section .wrap { padding-top: 48px; padding-bottom: 48px; }
+  h2 { font-size: 26px; margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; border-top: 4px solid var(--navy); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .grid { border-top-color: var(--navy-2); } }
+  .cell { padding: 22px 0 26px; border-bottom: 1px solid var(--line); }
+  .cell h3 { font-size: 19px; margin: 0 0 6px; }
+  .cell p { margin: 0; color: var(--muted); font-size: 16px; }
+  .cell small { display: block; margin-top: 10px; font-size: 14px; color: var(--muted); }
+
+  .principles { background: var(--tint); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  ol { margin: 0; padding-left: 22px; max-width: 70ch; }
+  ol li { margin-bottom: 12px; }
+
+  footer .wrap { padding-top: 28px; padding-bottom: 40px; font-size: 14px; color: var(--muted); }
+  footer p { max-width: 75ch; margin: 0 0 8px; }
+  @media (max-width: 480px) { .brand span { display: none; } }
 </style>
 </head>
 <body>
-<main>
-  <span class="tag">Demo</span>
-  <h1>OBS – Oplysninger til Borgere om Samfundet</h1>
-  <p class="lead">
-    I generationer har danskerne vidst, at når der stod OBS, var det vigtigt – og at afsenderen
-    var til at stole på. I dag er vigtig information fra beredskab, forsvar og politi
-    spredt over hjemmesider, apps og udenlandske sociale medier. OBS samler den igen i ét åbent,
-    dansk feed, hvor du altid kan se, hvem der står bag.
-  </p>
-  <a class="cta" href="https://obs.masto.host/public/local">Se feedet</a>
+  <div class="notice" role="note">
+    <div class="wrap"><strong>Uofficiel demo.</strong> Dette er ikke en offentlig myndigheds hjemmeside.</div>
+  </div>
 
-  <section>
-    <div class="card">
-      <h2>Verificerede afsendere</h2>
-      <p>Hver afsender har sin egen konto, og det fremgår tydeligt, hvem der står bag et opslag.</p>
+  <header>
+    <div class="wrap">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" fill="#fff"/>
+        <text x="32" y="38" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="22" fill="#12233d">OBS</text>
+        <rect x="14" y="46" width="36" height="1.8" fill="#12233d"/>
+      </svg>
+      <div class="brand"><b>OBS</b><span>Oplysninger til Borgere om Samfundet</span></div>
+      <span class="demo">Demo</span>
     </div>
-    <div class="card">
-      <h2>Dansk og uafhængigt</h2>
-      <p>Drevet i Danmark på åben teknologi – uden algoritmer, der bestemmer, hvad du ser.</p>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <h1>Vigtig information fra myndighederne – samlet ét sted</h1>
+        <p class="lead">
+          I generationer har danskerne vidst, at når der stod OBS, var det vigtigt – og at afsenderen
+          var til at stole på. I dag er information fra beredskab, forsvar og politi spredt over
+          hjemmesider, apps og udenlandske sociale medier. OBS samler den igen i ét åbent, dansk feed,
+          hvor du altid kan se, hvem der står bag.
+        </p>
+        <a class="btn" href="https://obs.masto.host/public/local">Gå til feedet</a>
+      </div>
     </div>
-    <div class="card">
-      <h2>Kort og med link til kilden</h2>
-      <p>Overskrift, kort resumé og link. Den fulde tekst læser du hos afsenderen selv.</p>
-    </div>
-  </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Afsendere i demoen</h2>
+        <div class="grid">
+          <div class="cell">
+            <h3>Beredskab</h3>
+            <p>Styrelsen for Samfundssikkerhed</p>
+            <small>Kilde: samsik.dk</small>
+          </div>
+          <div class="cell">
+            <h3>Forsvar</h3>
+            <p>Forsvarsministeriet og Hjemmeværnet</p>
+            <small>Kilde: fmn.dk, hjemmevaernet.dk</small>
+          </div>
+          <div class="cell">
+            <h3>Politi</h3>
+            <p>Rigspolitiet og Københavns Politi</p>
+            <small>Kilde: politi.dk</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="principles">
+      <div class="wrap">
+        <h2>Principper</h2>
+        <ol>
+          <li><strong>Kendt afsender.</strong> Hvert opslag viser tydeligt, hvem det kommer fra, med link til kilden.</li>
+          <li><strong>Kort og præcist.</strong> Overskrift, et kort resumé og et link. Den fulde tekst læses hos afsenderen.</li>
+          <li><strong>Ingen algoritme.</strong> Opslagene vises i den rækkefølge, de udgives.</li>
+          <li><strong>Dansk og åbent.</strong> Drevet i Danmark på åben teknologi, som alle kan følge med i.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    Dette er en uofficiel demonstration. Indholdet spejles automatisk fra myndighedernes offentlige RSS-feeds,
-    og kontoene er ikke tilknyttet eller godkendt af de pågældende afsendere.
+    <div class="wrap">
+      <p>OBS er en uofficiel demonstration. Indholdet spejles automatisk fra myndighedernes offentlige
+         RSS-feeds, og kontoene er ikke tilknyttet eller godkendt af de pågældende myndigheder.</p>
+      <p>Kontakt: <a href="mailto:lars@larshaukohl.dk">lars@larshaukohl.dk</a></p>
+    </div>
   </footer>
-</main>
 </body>
 </html>
